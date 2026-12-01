@@ -77,12 +77,11 @@
       <input
         v-if="car"
         type="number"
-        min="0"
-        class="form-control"
+        min="1"
+        class="form-control seats-input"
         name="Seats"
         v-model="seats"
         :placeholder="t('available-seats')"
-        style="max-width: 200px; margin-top: 5px;"
       />
     </div>
     <div class="checkbox">
@@ -171,4 +170,9 @@ onActivated(() => loadForm());
 const t = (key: string, domain: TranslationDomain = "signup") =>
   translate(domain, key);
 </script>
-<style lang="scss"></style>
+<style lang="scss">
+.seats-input {
+  width: 100%;
+  max-width: 300px;
+}
+</style>

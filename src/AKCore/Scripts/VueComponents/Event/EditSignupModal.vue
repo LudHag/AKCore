@@ -49,13 +49,12 @@
                   <input
                     v-if="car"
                     type="number"
-                    min="0"
+                    min="1"
                     class="form-control"
                     name="Seats"
                     v-model="seats"
-                    :placeholder="t('available-seats')"
-                    style="max-width: 200px; margin-top: 5px;"
-                  />
+                    :placeholder="t('available-seats', 'signup')" 
+                  />  
                 </div>
                 <div class="checkbox">
                   <label>

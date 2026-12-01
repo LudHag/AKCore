@@ -113,7 +113,10 @@ const getInfo = (signup: UpcomingSignup) => {
     info += ", " + t("need-instrument-transport").toLowerCase();
   }
   if (signup.car) {
-    info += ", " + t("has-car").toLowerCase() + ", " + t("available-seats").toLowerCase() + ": " + signup.seats;
+    info += ", " + t("has-car").toLowerCase();
+    if (signup.seats > 0) {
+      info += ", " + t("available-seats").toLowerCase() + ": " + signup.seats;
+    } 
   }
   return info;
 };
