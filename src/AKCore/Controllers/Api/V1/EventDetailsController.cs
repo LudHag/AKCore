@@ -106,6 +106,7 @@ public class EventDetailsController : ControllerBase
             {
                 Where = registration?.Where,
                 Car = registration?.Car ?? false,
+                Seats = registration?.Seats ?? 0,
                 Instrument = registration?.Instrument ?? true,
                 Comment = registration?.Comment ?? "",
                 SelectedInstrument = selectedInstrument,
@@ -119,6 +120,7 @@ public class EventDetailsController : ControllerBase
                     PersonName = x.PersonName ?? "",
                     Where = x.Where,
                     Car = x.Car,
+                    Seats = x.Seats,
                     Instrument = x.Instrument,
                     InstrumentName = x.InstrumentName,
                     Comment = x.Comment ?? ""

@@ -320,7 +320,7 @@ public class UpcomingControllerTests
         var client = TestClients.CreateAdminClient(factory);
         var response = await client.PostAsync(
             "/upcoming/EditSignup",
-            EditSignupForms.Create(eventId, memberId, AkSignupType.Direct, instrument: true, car: true));
+            EditSignupForms.Create(eventId, memberId, AkSignupType.Direct, instrument: true, car: true, seats: 1));
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
@@ -336,6 +336,7 @@ public class UpcomingControllerTests
         Assert.Equal("Klarinett", signup.InstrumentName);
         Assert.True(signup.Instrument);
         Assert.True(signup.Car);
+        Assert.Equal(1, signup.Seats);
     }
 
     [Fact]

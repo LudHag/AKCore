@@ -8,6 +8,7 @@ export const signupTranslations: Record<string, Translation> = {
     english: "Needs instrument transport",
   },
   "has-car": { swedish: "Har bil", english: "Has car" },
+  "available-seats": { swedish: "Antal lediga platser", english: "Number of available seats"},
   "coming-to": {
     swedish: "Kommer till",
     english: "Coming to",

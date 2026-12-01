@@ -46,6 +46,16 @@
                     <input type="hidden" name="Car" v-model="car" />
                     Har bil
                   </label>
+                  <input
+                    v-if="car"
+                    type="number"
+                    min="0"
+                    class="form-control"
+                    name="Seats"
+                    v-model="seats"
+                    :placeholder="t('available-seats')"
+                    style="max-width: 200px; margin-top: 5px;"
+                  />
                 </div>
                 <div class="checkbox">
                   <label>
@@ -90,6 +100,7 @@ defineProps<{
 }>();
 
 const car = ref(false);
+const seats = ref(0);
 const instrument = ref(true);
 const inverseInstrument = computed({
   get() {

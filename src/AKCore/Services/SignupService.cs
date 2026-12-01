@@ -60,6 +60,7 @@ public class SignupService
         {
             model.Where = signup.Where;
             model.Car = signup.Car;
+            model.Seats = signup.Seats;
             model.Instrument = signup.Instrument;
             model.Comment = signup.Comment;
             model.SelectedInstrument = signup.InstrumentName;
@@ -157,7 +158,7 @@ public class SignupService
         }
     }
 
-    public async Task EditSignupAsync(int eventId, string memberId, string type, bool instrument, bool car, string adminUserName)
+    public async Task EditSignupAsync(int eventId, string memberId, string type, bool instrument, bool car, int seats, string adminUserName)
     {
         if (string.IsNullOrWhiteSpace(type) || string.IsNullOrWhiteSpace(memberId))
         {
@@ -183,6 +184,7 @@ public class SignupService
             signUp.InstrumentName = member.Instrument;
             signUp.Instrument = instrument;
             signUp.Car = car;
+            signUp.Seats = seats;
         }
         else
         {
@@ -195,7 +197,8 @@ public class SignupService
                 Where = type,
                 InstrumentName = member.Instrument,
                 Instrument = instrument,
-                Car = car
+                Car = car,
+                Seats = seats
             });
         }
 
@@ -224,6 +227,7 @@ public class SignupService
 
         signup.Where = model.Where;
         signup.Car = model.Car;
+        signup.Seats = model.Seats;
         signup.Instrument = model.Instrument;
         signup.Comment = model.Comment;
         signup.Person = user.UserName;

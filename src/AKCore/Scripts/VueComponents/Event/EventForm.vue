@@ -73,6 +73,17 @@
         <input type="hidden" name="Car" v-model="car" />
         {{ t("has-car") }}
       </label>
+
+      <input
+        v-if="car"
+        type="number"
+        min="0"
+        class="form-control"
+        name="Seats"
+        v-model="seats"
+        :placeholder="t('available-seats')"
+        style="max-width: 200px; margin-top: 5px;"
+      />
     </div>
     <div class="checkbox">
       <label>
@@ -111,6 +122,7 @@ const props = defineProps<{
 
 const where = ref<UpcomingWhere>(null);
 const car = ref(false);
+const seats = ref(0);
 const instrument = ref(true);
 const comment = ref<string | null>(null);
 const selectedInstrument = ref<string | null>(null);
@@ -145,6 +157,7 @@ const loadForm = () => {
     comment.value = info.comment;
     instrument.value = info.instrument;
     car.value = info.car;
+    seats.value = info.seats;
   }
 
   selectedInstrument.value =

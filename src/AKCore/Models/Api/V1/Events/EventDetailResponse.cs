@@ -50,6 +50,7 @@ public class EventRegistrationSelectionResponse
     public string Where { get; set; }
 
     public bool Car { get; set; }
+    public int Seats { get; set; }
 
     public bool Instrument { get; set; } = true;
 
@@ -67,6 +68,7 @@ public class EventAttendeeResponse
     public string Where { get; set; }
 
     public bool Car { get; set; }
+    public int Seats { get; set; }
 
     public bool Instrument { get; set; }
 

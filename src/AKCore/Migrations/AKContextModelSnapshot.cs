@@ -607,6 +607,9 @@ namespace AKCore.Migrations
                     b.Property<string>("PersonName")
                         .HasColumnType("longtext");
 
+                    b.Property<int>("Seats")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("SignupTime")
                         .HasColumnType("datetime");
 
