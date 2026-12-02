@@ -74,15 +74,20 @@
         {{ t("has-car") }}
       </label>
 
-      <input
-        v-if="car"
-        type="number"
-        min="1"
-        class="form-control seats-input"
-        name="Seats"
-        v-model="seats"
-        :placeholder="t('available-seats')"
-      />
+      <div v-if="car" class="seats-container">
+        <label>
+          {{ t("available-seats") + ":" }}
+        </label>
+        <input
+          id="seats-input"
+          type="number"
+          min="1"
+          class="form-control seats-input"
+          name="Seats"
+          v-model="seats"
+          required
+        />
+      </div>
     </div>
     <div class="checkbox">
       <label>
