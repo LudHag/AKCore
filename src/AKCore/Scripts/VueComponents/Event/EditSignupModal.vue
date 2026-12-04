@@ -49,17 +49,18 @@
                   <div v-if="car" class="seats-container">
                     <label>
                       {{ t("available-seats", "signup") + ":" }}
+
+                      <input
+                        id="seats-input"
+                        type="number"
+                        min="1"
+                        class="form-control seats-input"
+                        name="Seats"
+                        v-model="seats"
+                        required
+                      />
                     </label>
-                    <input
-                      id="seats-input"
-                      type="number"
-                      min="1"
-                      class="form-control seats-input"
-                      name="Seats"
-                      v-model="seats"
-                      required
-                    />
-                  </div>  
+                  </div>
                 </div>
                 <div class="checkbox">
                   <label>
@@ -128,4 +129,17 @@ const submitForm = (event: Event) => {
 const t = (key: string, domain: TranslationDomain = "profile") =>
   translate(domain, key);
 </script>
-<style lang="scss"></style>
+<style lang="scss" scoped>
+.seats-container {
+  label {
+    margin-left: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+.seats-input {
+  width: 100px;
+}
+</style>

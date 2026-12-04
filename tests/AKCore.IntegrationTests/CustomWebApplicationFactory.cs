@@ -23,6 +23,13 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
     private const string MobileAuthSigningKey =
     "0123456789abcdef0123456789abcdef";
 
+    static CustomWebApplicationFactory()
+    {
+        // Every test creates its own host, and each host watches its config files.
+        // Linux runners limit inotify instances (128), so use polling instead.
+        Environment.SetEnvironmentVariable("DOTNET_USE_POLLING_FILE_WATCHER", "true");
+    }
+
     public CustomWebApplicationFactory(
         bool useTestAuthentication = true,
         IInterceptor[]? dbInterceptors = null)

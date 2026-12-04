@@ -50,15 +50,24 @@
     </div>
     <div
       class="form-group"
-      v-if="eventInfo.availableInstruments && eventInfo.availableInstruments.length > 1"
+      v-if="
+        eventInfo.availableInstruments &&
+        eventInfo.availableInstruments.length > 1
+      "
     >
       <label>{{ t("instrument") }}:</label>
-      <select class="form-control" name="SelectedInstrument" v-model="selectedInstrument">
+      <select
+        class="form-control"
+        name="SelectedInstrument"
+        v-model="selectedInstrument"
+      >
         <option
           v-for="instr in eventInfo.availableInstruments"
           :key="instr"
           :value="instr"
-        >{{ t(instr, "instruments") }}</option>
+        >
+          {{ t(instr, "instruments") }}
+        </option>
       </select>
     </div>
     <input
@@ -77,16 +86,16 @@
       <div v-if="car" class="seats-container">
         <label>
           {{ t("available-seats") + ":" }}
+
+          <input
+            type="number"
+            min="1"
+            class="form-control seats-input"
+            name="Seats"
+            v-model="seats"
+            required
+          />
         </label>
-        <input
-          id="seats-input"
-          type="number"
-          min="1"
-          class="form-control seats-input"
-          name="Seats"
-          v-model="seats"
-          required
-        />
       </div>
     </div>
     <div class="checkbox">
@@ -166,7 +175,9 @@ const loadForm = () => {
 
   selectedInstrument.value =
     info.selectedInstrument ??
-    (info.availableInstruments?.length > 0 ? info.availableInstruments[0] : null);
+    (info.availableInstruments?.length > 0
+      ? info.availableInstruments[0]
+      : null);
 };
 
 onMounted(() => loadForm());
@@ -175,9 +186,16 @@ onActivated(() => loadForm());
 const t = (key: string, domain: TranslationDomain = "signup") =>
   translate(domain, key);
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
+.seats-container {
+  label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
 .seats-input {
-  width: 100%;
-  max-width: 300px;
+  max-width: 60px;
 }
 </style>
