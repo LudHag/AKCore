@@ -49,6 +49,7 @@ export function createMockSignup(
     personName: mockSignupPersonName,
     where: "Hålan",
     car: false,
+    seats: 0,
     instrument: true,
     instrumentName: "Flöjt",
     otherInstruments: "",
@@ -65,6 +66,7 @@ export function createEventDataPayload(
   return {
     where: null,
     car: false,
+    seats: 0,
     instrument: true,
     comment: "",
     isNintendo: false,

@@ -271,6 +271,7 @@ public class SignUp
     public string PersonName { get; set; }
     public string Where { get; set; }
     public bool Car { get; set; }
+    public int Seats { get; set; }
     public bool Instrument { get; set; }
     public string InstrumentName { get; set; }
     public string OtherInstruments { get; set; }
@@ -286,7 +287,7 @@ public class SignUp
         }
         if (Car)
         {
-            info += ", har bil";
+            info += ", har bil: " + Seats + " lediga platser";
         }
         return info;
     }
@@ -301,6 +302,7 @@ public class SignUp
             PersonName = PersonName,
             Where = Where,
             Car = Car,
+            Seats = Seats,
             Instrument = Instrument,
             InstrumentName = InstrumentName,
             OtherInstruments = OtherInstruments,

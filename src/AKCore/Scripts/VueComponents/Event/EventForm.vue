@@ -73,6 +73,21 @@
         <input type="hidden" name="Car" v-model="car" />
         {{ t("has-car") }}
       </label>
+
+      <div v-if="car" class="seats-container">
+        <label>
+          {{ t("available-seats") + ":" }}
+        </label>
+        <input
+          id="seats-input"
+          type="number"
+          min="1"
+          class="form-control seats-input"
+          name="Seats"
+          v-model="seats"
+          required
+        />
+      </div>
     </div>
     <div class="checkbox">
       <label>
@@ -111,6 +126,7 @@ const props = defineProps<{
 
 const where = ref<UpcomingWhere>(null);
 const car = ref(false);
+const seats = ref(0);
 const instrument = ref(true);
 const comment = ref<string | null>(null);
 const selectedInstrument = ref<string | null>(null);
@@ -145,6 +161,7 @@ const loadForm = () => {
     comment.value = info.comment;
     instrument.value = info.instrument;
     car.value = info.car;
+    seats.value = info.seats;
   }
 
   selectedInstrument.value =
@@ -158,4 +175,9 @@ onActivated(() => loadForm());
 const t = (key: string, domain: TranslationDomain = "signup") =>
   translate(domain, key);
 </script>
-<style lang="scss"></style>
+<style lang="scss">
+.seats-input {
+  width: 100%;
+  max-width: 300px;
+}
+</style>

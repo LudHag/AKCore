@@ -41,6 +41,7 @@ export interface UpcomingEvent {
 export interface UpcomingEventInfo {
   where: UpcomingWhere;
   car: boolean;
+  seats: number;
   instrument: boolean;
   comment: string;
   isNintendo: boolean;
@@ -64,6 +65,7 @@ export interface UpcomingSignup {
   personName: string;
   where: UpcomingWhere;
   car: boolean;
+  seats: number;
   instrument: boolean;
   instrumentName: string | null;
   otherInstruments: string;

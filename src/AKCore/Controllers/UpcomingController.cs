@@ -65,7 +65,7 @@ public class UpcomingController : Controller
     [Route("EditSignup")]
     [Authorize(Roles = AkRoles.SuperNintendo)]
     [HttpPost]
-    public async Task<ActionResult> EditSignup(string eventId, string memberId, string type, bool instrument, bool car)
+    public async Task<ActionResult> EditSignup(string eventId, string memberId, string type, bool instrument, bool car, int seats)
     {
         if (!int.TryParse(eventId, out var eIdInt))
         {
@@ -74,7 +74,7 @@ public class UpcomingController : Controller
 
         try
         {
-            await _signupService.EditSignupAsync(eIdInt, memberId, type, instrument, car, User.Identity.Name);
+            await _signupService.EditSignupAsync(eIdInt, memberId, type, instrument, car, seats, User.Identity.Name);
             return Json(new { success = true });
         }
         catch (AkValidationError)

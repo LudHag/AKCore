@@ -114,6 +114,9 @@ const getInfo = (signup: UpcomingSignup) => {
   }
   if (signup.car) {
     info += ", " + t("has-car").toLowerCase();
+    if (signup.seats > 0) {
+      info += ", " + t("available-seats").toLowerCase() + ": " + signup.seats;
+    } 
   }
   return info;
 };

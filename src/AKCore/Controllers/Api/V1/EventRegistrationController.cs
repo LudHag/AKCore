@@ -53,6 +53,7 @@ public class EventRegistrationController : ControllerBase
         {
             Where = request.Where,
             Car = request.Car,
+            Seats = request.Seats,
             Instrument = request.Instrument,
             Comment = request.Comment,
             SelectedInstrument = request.SelectedInstrument

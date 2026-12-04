@@ -13,6 +13,7 @@ namespace AKCore.Models
         public string Where { get; set; }
         [Display(Name = "Har bil")]
         public bool Car { get; set; }
+        public int Seats { get; set; }
         [Display(Name = "Tar med instrument själv")]
         public bool Instrument { get; set; }
         [Display(Name = "Kommentar")]
