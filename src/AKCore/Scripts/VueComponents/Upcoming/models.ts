@@ -32,7 +32,7 @@ export interface UpcomingEvent {
   playDuration: string;
   stand: string;
   secret: boolean;
-  signupState: string;
+  signupState: UpcomingWhere;
   coming: number;
   notComing: number;
   disabled: boolean;
@@ -41,12 +41,16 @@ export interface UpcomingEvent {
 export interface UpcomingEventInfo {
   where: UpcomingWhere;
   car: boolean;
+  seats: number;
   instrument: boolean;
   comment: string;
   isNintendo: boolean;
+  isPassed: boolean;
   members: AvailableMember[];
   event: UpcomingEvent;
   signups: UpcomingSignup[];
+  availableInstruments: string[];
+  selectedInstrument: string | null;
 }
 
 export interface AvailableMember {
@@ -61,8 +65,9 @@ export interface UpcomingSignup {
   personName: string;
   where: UpcomingWhere;
   car: boolean;
+  seats: number;
   instrument: boolean;
-  instrumentName: string;
+  instrumentName: string | null;
   otherInstruments: string;
   comment: string;
   signupTime: string;

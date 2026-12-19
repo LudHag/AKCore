@@ -1,30 +1,8 @@
-﻿@import "variables.scss";
-@import "bootstrap.scss";
-@import "modals.scss";
-@import "edit.scss";
-@import "general.scss";
-@import "menu.scss";
-@import "joinus.scss";
-@import "recruits.scss";
-@import "log.scss";
-@import "widget-styling.scss";
-
-#snow{
-  display: block;
-  position: absolute;
-  left: 0;
-  top: 0;
-  right: 0;
-  height: 133px;
-  opacity: 0.9;
-  z-index: 5;
-  pointer-events: none;
-  background-color: #b10000;
-  @media screen and (max-width: $screen-xs-max) {
-    height: 85px;
-  }
-}
-
-header .container, header nav {
-    z-index: 6;
-}
+@forward "utils/index.scss";
+@forward "components/log.scss";
+@forward "components/menu.scss";
+@forward "components/joinus.scss";
+@forward "components/recruits.scss";
+@forward "general.scss";
+@forward "widget-styling.scss";
+@forward "components/snow.scss";

@@ -1,0 +1,21 @@
+@use "@styles/variables.scss";
+
+#snow {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 133px;
+  opacity: 0.9;
+  z-index: 5;
+  pointer-events: none;
+  background-color: #b10000;
+  @media screen and (max-width: variables.$screen-xs-max) {
+    height: 85px;
+  }
+}
+
+header .container, header nav {
+  z-index: 6;
+}

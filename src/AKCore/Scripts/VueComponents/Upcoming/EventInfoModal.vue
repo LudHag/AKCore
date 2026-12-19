@@ -37,7 +37,9 @@
               @keydown.prevent.space="openSignup"
               :href="signupUrl"
             >
-              {{ t("signed-up") }} ({{ event.signupState }})
+              {{ t("signed-up") }} ({{
+                translateSignupWhere(event.signupState)
+              }})
             </a>
             <a
               v-if="signupable && !event.signupState && !event.disabled"
@@ -128,8 +130,8 @@
 import { computed } from "vue";
 import Modal from "../Modal.vue";
 import { UpcomingEvent } from "./models";
-import { TranslationDomain, translate } from "../../translations";
-import { eventIsRep } from "./functions";
+import { TranslationDomain, translate } from "@scripts/translations";
+import { eventName, translateSignupWhere } from "./functions";
 
 const emit = defineEmits<{
   (e: "close"): void;
@@ -153,13 +155,6 @@ const signupable =
     props.event.type === "Athenrep" ||
     props.event.type === "Samlingsrep");
 
-const eventName = (e: UpcomingEvent) => {
-  if (eventIsRep(e)) {
-    return t(e.type);
-  }
-  return e.name;
-};
-
 const header = computed(() => {
   if (!props.event) {
     return "";
@@ -172,12 +167,12 @@ const t = (key: string, domain: TranslationDomain = "upcoming") => {
 };
 </script>
 <style lang="scss" scoped>
-@import "../../../Styles/variables.scss";
+@use "@styles/variables.scss";
 .green {
   color: #02c66f;
 }
 .glyphicon-warning-sign {
-  color: $akred;
+  color: variables.$akred;
 }
 .warning-text {
   margin-left: 8px;

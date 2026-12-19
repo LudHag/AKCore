@@ -5,7 +5,7 @@
       <a
         href="#"
         @click.prevent="close"
-        class="close-event pull-right glyphicon glyphicon-remove"
+        class="close-event pull-right glyphicon glyphicon-remove hidden-print"
       ></a>
       <h1>{{ eventInfo.event.name }}</h1>
       <div class="row hidden-print">
@@ -55,7 +55,7 @@
               v-if="eventInfo.isNintendo"
               @click.prevent="showAdminEdit"
             >
-              Lägg till anmälningar
+              {{ t("edit-signups") }}
             </a>
             <a href="#" class="btn btn-default" @click.prevent="toggleInfo">
               {{ t("show-info") }}
@@ -95,8 +95,8 @@ import SignupList from "./SignupList.vue";
 import EditSignupModal from "./EditSignupModal.vue";
 import { ref, computed, toRefs, watch, onMounted } from "vue";
 import { UpcomingEventInfo } from "../Upcoming/models";
-import { getFromApi } from "../../services/apiservice";
-import { TranslationDomain, translate } from "../../translations";
+import { getFromApi } from "@services/apiservice";
+import { TranslationDomain, translate } from "@scripts/translations";
 
 const emit = defineEmits<{
   (e: "close"): void;
@@ -168,7 +168,7 @@ const t = (key: string, domain: TranslationDomain = "signup") => {
 };
 </script>
 <style lang="scss" scoped>
-@import "../../../Styles/variables.scss";
+@use "@styles/variables.scss";
 .close-event {
   font-size: 26px;
 }
@@ -176,6 +176,6 @@ const t = (key: string, domain: TranslationDomain = "signup") => {
   margin-left: 8px;
 }
 .glyphicon-warning-sign {
-  color: $akred;
+  color: variables.$akred;
 }
 </style>

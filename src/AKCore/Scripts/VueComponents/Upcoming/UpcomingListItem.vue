@@ -73,7 +73,7 @@
           @keydown.prevent.space="openSignup"
           :href="signupUrl"
         >
-          {{ t("signed-up") }} ({{ event.signupState }})
+          {{ t("signed-up") }} ({{ translateSignupWhere(event.signupState) }})
         </a>
         <a
           class="signup-link"
@@ -147,8 +147,8 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { UpcomingEvent } from "./models";
-import { TranslationDomain, translate } from "../../translations";
-import { eventIsRep } from "./functions";
+import { TranslationDomain, translate } from "@scripts/translations";
+import { eventIsRep, translateSignupWhere } from "./functions";
 
 const emit = defineEmits<{
   (e: "signup", id: number): void;
@@ -182,7 +182,7 @@ const t = (key: string, domain: TranslationDomain = "upcoming") => {
 };
 </script>
 <style lang="scss" scoped>
-@import "../../../Styles/variables.scss";
+@use "@styles/variables.scss";
 
 .event-row.expandable a {
   margin: 0 0 10px;
@@ -196,7 +196,7 @@ const t = (key: string, domain: TranslationDomain = "upcoming") => {
 
 .event-row {
   padding: 15px;
-  border: 3px solid $akred;
+  border: 3px solid variables.$akred;
   border-radius: 7px;
   position: relative;
 }
@@ -209,7 +209,7 @@ const t = (key: string, domain: TranslationDomain = "upcoming") => {
 }
 
 .event-disabled-warning {
-  color: $akred;
+  color: variables.$akred;
 }
 
 .event-row .warning-text {
@@ -223,7 +223,7 @@ const t = (key: string, domain: TranslationDomain = "upcoming") => {
 
   .event-row.expandable:before {
     content: "+";
-    color: $akred;
+    color: variables.$akred;
     position: absolute;
     right: 6px;
     top: 3px;

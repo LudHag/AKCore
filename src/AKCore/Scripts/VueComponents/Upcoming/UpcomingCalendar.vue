@@ -51,7 +51,7 @@ import Constants from "../../constants";
 import CalendarDay from "./CalendarDay.vue";
 import EventInfoModal from "./EventInfoModal.vue";
 import { UpcomingYears, UpcomingEvent } from "./models";
-import { isEnglish } from "../../translations";
+import { isEnglish } from "@scripts/translations";
 
 const timeDay = 24 * 60 * 60 * 1000;
 const today = new Date();
@@ -159,7 +159,7 @@ onMounted(() => {
 });
 </script>
 <style lang="scss" scoped>
-@import "../../../Styles/variables.scss";
+@use "@styles/variables.scss";
 .controls {
   display: flex;
   align-items: center;
@@ -178,11 +178,15 @@ onMounted(() => {
 }
 
 .table-bordered {
-  border: 3px solid $akred;
+  border: 3px solid variables.$akred;
 }
 
 .next-month,
 .prev-month {
   font-size: 2rem;
+}
+
+.table {
+  table-layout: fixed;
 }
 </style>

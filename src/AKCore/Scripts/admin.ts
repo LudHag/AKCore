@@ -1,17 +1,13 @@
 import { createApp } from "vue";
-import AdminEventApp from "./VueComponents/AdminEvent/AdminEventApp.vue";
-import AlbumEditApp from "./VueComponents/AlbumEdit/AlbumEditApp.vue";
-import MenuEditApp from "./VueComponents/MenuEdit/MenuEditApp.vue";
-import RecruitsApp from "./VueComponents/Recruits/RecruitsApp.vue";
-import UsersApp from "./VueComponents/Users/UsersApp.vue";
-import MediaApp from "./VueComponents/Media/MediaApp.vue";
-import PageEdit from "./VueComponents/PageEdit/PageEdit.vue";
-import PagesApp from "./VueComponents/Pages/PagesApp.vue";
-import StatisticsApp from "./VueComponents/Statistics/StatisticsApp.vue";
-
-if (document.getElementById("pageedit-app")) {
-  createApp(PageEdit).mount("#pageedit-app");
-}
+import AdminEventApp from "@components/AdminEvent/AdminEventApp.vue";
+import AlbumEditApp from "@components/AlbumEdit/AlbumEditApp.vue";
+import MenuEditApp from "@components/MenuEdit/MenuEditApp.vue";
+import RecruitsApp from "@components/Recruits/RecruitsApp.vue";
+import UsersApp from "@components/Users/UsersApp.vue";
+import MediaApp from "@components/Media/MediaApp.vue";
+import PagesApp from "@components/Pages/PagesApp.vue";
+import "vue3-select-component/styles";
+import "@styles/adminstyles.scss";
 
 if (document.getElementById("admin-event-app")) {
   createApp(AdminEventApp).mount("#admin-event-app");
@@ -39,8 +35,4 @@ if (document.getElementById("user-app")) {
 
 if (document.getElementById("pages-app")) {
   createApp(PagesApp).mount("#pages-app");
-}
-
-if (document.getElementById("statistics-app")) {
-  createApp(StatisticsApp).mount("#statistics-app");
 }

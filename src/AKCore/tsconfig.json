@@ -10,8 +10,17 @@
     "esModuleInterop": true,
     "lib": ["ESNext", "DOM"],
     "skipLibCheck": true,
+    "noUncheckedSideEffectImports": false,
     "noEmit": true,
-    "allowJs": true
+    "allowJs": true,
+    "paths": {
+      "@styles/*": ["./Styles/*"],
+      "@scripts/*": ["./Scripts/*"],
+      "@components/*": ["./Scripts/VueComponents/*"],
+      "@utils/*": ["./Scripts/utils/*"],
+      "@services/*": ["./Scripts/services/*"],
+      "@test/*": ["./test/*"]
+    }
   },
   "include": [
     "Scripts/**/*.ts",
@@ -19,6 +28,8 @@
     "Scripts/**/*.tsx",
     "Scripts/**/*.vue",
     "Scripts/VueComponents/AdminEvent/AdminEventApp.vue",
-    "vite.config.ts"
+    "vite.config.ts",
+    "vite.utils.ts",
+    "test/**/*.ts"
   ]
 }

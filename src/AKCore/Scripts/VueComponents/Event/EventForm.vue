@@ -1,6 +1,6 @@
 ﻿<template>
   <form
-    v-if="eventInfo"
+    v-if="eventInfo && !eventInfo.isPassed"
     @submit.prevent="submitForm"
     :action="'/upcoming/Signup/' + eventInfo.event.id"
     method="POST"
@@ -48,12 +48,55 @@
         </div>
       </div>
     </div>
+    <div
+      class="form-group"
+      v-if="
+        eventInfo.availableInstruments &&
+        eventInfo.availableInstruments.length > 1
+      "
+    >
+      <label>{{ t("instrument") }}:</label>
+      <select
+        class="form-control"
+        name="SelectedInstrument"
+        v-model="selectedInstrument"
+      >
+        <option
+          v-for="instr in eventInfo.availableInstruments"
+          :key="instr"
+          :value="instr"
+        >
+          {{ t(instr, "instruments") }}
+        </option>
+      </select>
+    </div>
+    <input
+      v-else-if="selectedInstrument"
+      type="hidden"
+      name="SelectedInstrument"
+      :value="selectedInstrument"
+    />
     <div class="checkbox">
       <label>
         <input type="checkbox" v-model="car" />
         <input type="hidden" name="Car" v-model="car" />
         {{ t("has-car") }}
       </label>
+
+      <div v-if="car" class="seats-container">
+        <label>
+          {{ t("available-seats") + ":" }}
+
+          <input
+            type="number"
+            min="1"
+            class="form-control seats-input"
+            name="Seats"
+            v-model="seats"
+            required
+          />
+        </label>
+      </div>
     </div>
     <div class="checkbox">
       <label>
@@ -78,9 +121,9 @@
 </template>
 <script setup lang="ts">
 import { onMounted, ref, onActivated, computed } from "vue";
-import { defaultFormSend } from "../../services/apiservice";
+import { defaultFormSend } from "@services/apiservice";
 import { UpcomingEventInfo, UpcomingWhere } from "../Upcoming/models";
-import { TranslationDomain, translate } from "../../translations";
+import { TranslationDomain, translate } from "@scripts/translations";
 
 const emit = defineEmits<{
   (e: "update"): void;
@@ -92,8 +135,10 @@ const props = defineProps<{
 
 const where = ref<UpcomingWhere>(null);
 const car = ref(false);
+const seats = ref(0);
 const instrument = ref(true);
 const comment = ref<string | null>(null);
+const selectedInstrument = ref<string | null>(null);
 
 const inverseInstrument = computed({
   get() {
@@ -117,12 +162,22 @@ const submitForm = (event: Event) => {
 };
 
 const loadForm = () => {
-  if (props.eventInfo?.where) {
-    where.value = props.eventInfo.where;
-    comment.value = props.eventInfo.comment;
-    instrument.value = props.eventInfo.instrument;
-    car.value = props.eventInfo.car;
+  const info = props.eventInfo;
+  if (!info) return;
+
+  if (info.where) {
+    where.value = info.where;
+    comment.value = info.comment;
+    instrument.value = info.instrument;
+    car.value = info.car;
+    seats.value = info.seats;
   }
+
+  selectedInstrument.value =
+    info.selectedInstrument ??
+    (info.availableInstruments?.length > 0
+      ? info.availableInstruments[0]
+      : null);
 };
 
 onMounted(() => loadForm());
@@ -131,4 +186,16 @@ onActivated(() => loadForm());
 const t = (key: string, domain: TranslationDomain = "signup") =>
   translate(domain, key);
 </script>
-<style lang="scss"></style>
+<style lang="scss" scoped>
+.seats-container {
+  label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+.seats-input {
+  max-width: 60px;
+}
+</style>

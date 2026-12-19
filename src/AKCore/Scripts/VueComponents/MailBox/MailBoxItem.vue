@@ -29,7 +29,7 @@
 </template>
 <script setup lang="ts">
 import { ref, computed } from "vue";
-import { formatDateNoTime } from "../../utils/functions";
+import { formatDateNoTime } from "@utils/functions";
 import { MailItem } from "./models";
 
 const emit = defineEmits<{
@@ -72,13 +72,13 @@ const remove = () => {
 };
 </script>
 <style lang="scss" scoped>
-@import "../../../Styles/variables.scss";
+@use "@styles/variables.scss";
 
 .mailpost {
   padding-top: 20px;
 }
 .mailpost + .mailpost {
-  border-top: 2px solid $akred;
+  border-top: 2px solid variables.$akred;
 }
 
 .subject {

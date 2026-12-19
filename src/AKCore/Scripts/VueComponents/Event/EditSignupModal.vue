@@ -46,6 +46,21 @@
                     <input type="hidden" name="Car" v-model="car" />
                     Har bil
                   </label>
+                  <div v-if="car" class="seats-container">
+                    <label>
+                      {{ t("available-seats", "signup") + ":" }}
+
+                      <input
+                        id="seats-input"
+                        type="number"
+                        min="1"
+                        class="form-control seats-input"
+                        name="Seats"
+                        v-model="seats"
+                        required
+                      />
+                    </label>
+                  </div>
                 </div>
                 <div class="checkbox">
                   <label>
@@ -73,10 +88,10 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import { SIGNUPTYPES } from "../../constants";
-import { defaultFormSend } from "../../services/apiservice";
+import { defaultFormSend } from "@services/apiservice";
 import Modal from "../Modal.vue";
 import { AvailableMember } from "../Upcoming/models";
-import { TranslationDomain, translate } from "../../translations";
+import { TranslationDomain, translate } from "@scripts/translations";
 
 const emit = defineEmits<{
   (e: "update"): void;
@@ -90,6 +105,7 @@ defineProps<{
 }>();
 
 const car = ref(false);
+const seats = ref(0);
 const instrument = ref(true);
 const inverseInstrument = computed({
   get() {
@@ -113,4 +129,17 @@ const submitForm = (event: Event) => {
 const t = (key: string, domain: TranslationDomain = "profile") =>
   translate(domain, key);
 </script>
-<style lang="scss"></style>
+<style lang="scss" scoped>
+.seats-container {
+  label {
+    margin-left: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+.seats-input {
+  width: 100px;
+}
+</style>

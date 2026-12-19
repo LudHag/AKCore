@@ -18,7 +18,7 @@ namespace AKCore.DataModel
     }
     public class AkInstruments
     {
-        public const string Accordion = "Accordion";
+        public const string Accordion = "Dragspel";
         public const string Altsax = "Altsax";
         public const string Balett = "Balett";
         public const string Banjo = "Banjo";
@@ -36,6 +36,7 @@ namespace AKCore.DataModel
 
         public static readonly IList<string> Instrument = new List<string>()
         {
+            Accordion,
             Altsax,
             Balett,
             Banjo,
@@ -238,6 +239,8 @@ namespace AKCore.DataModel
         public const string Files = "Files";
         public const string Events = "Events";
         public const string Menus = "Menus";
+        public const string Recruits = "Recruits";
+        public const string MailBox = "MailBox";
         public static readonly IList<string> LogTypes = new List<string>()
         {
             Page,
@@ -245,7 +248,9 @@ namespace AKCore.DataModel
             Album,
             Files,
             Events,
-            Menus
+            Menus,
+            Recruits,
+            MailBox
         };
     }
     public class AkAlbumCategories
@@ -260,6 +265,21 @@ namespace AKCore.DataModel
             BalettJubileum,
             Skivor,
             Övrigt
+        };
+    }
+
+    public class AkFeatureUsageTypes
+    {
+        public const string AlbumAIGeneration = "AlbumAIGeneration";
+        public const string EventTranslation = "EventTranslation";
+        public const string PageTranslation = "PageTranslation";
+        public const string FlojtEvent = "FlojtEvent";
+        public static readonly IList<string> Types = new List<string>()
+        {
+            AlbumAIGeneration,
+            EventTranslation,
+            PageTranslation,
+            FlojtEvent
         };
     }
 }

@@ -12,13 +12,18 @@ namespace AKCore.Models
         public string Where { get; set; }
         [Display(Name = "Har bil")]
         public bool Car { get; set; }
+        public int Seats { get; set; }
         [Display(Name = "Tar med instrument själv")]
         public bool Instrument { get; set; }
         [Display(Name = "Kommentar")]
         public string Comment { get; set; }
+        [Display(Name = "Instrument")]
+        public string SelectedInstrument { get; set; }
 
         public bool IsNintendo { get; set; }
 
+        public bool IsPassed { get; set; }
+        public IList<string> AvailableInstruments { get; set; }
         public IEnumerable<MemberViewModel> Members { get; set; }
 
         public EventViewModel Event { get; set; }

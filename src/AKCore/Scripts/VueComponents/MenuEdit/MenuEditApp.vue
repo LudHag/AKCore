@@ -67,7 +67,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { defaultFormSend, getFromApi } from "../../services/apiservice";
+import { defaultFormSend, getFromApi } from "@services/apiservice";
 import MenuList from "./MenuList.vue";
 import MenuEditModal from "./MenuEditModal.vue";
 import { MenuEditModel, PageEditModel } from "./models";
@@ -83,9 +83,7 @@ const parentId = ref<number | null>(null);
 const editMenu = (menu: MenuEditModel | null, parent?: MenuEditModel) => {
   showEditModal.value = true;
   editedMenu.value = menu;
-  if (parent) {
-    parentId.value = parent.id;
-  }
+  parentId.value = parent ? parent.id : null;
 };
 
 const loadMenus = async () => {

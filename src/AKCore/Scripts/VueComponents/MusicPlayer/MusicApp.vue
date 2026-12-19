@@ -47,8 +47,12 @@ import PlayList from "./PlayList.vue";
 import Spinner from "../Spinner.vue";
 import { Album, Track } from "./models";
 import { ref, onMounted } from "vue";
-import { getFromApi } from "../../services/apiservice";
-import { TranslationDomain, translate } from "../../translations";
+import { getFromApi } from "@services/apiservice";
+import {
+  FeatureUsageTypes,
+  recordFeatureUsage,
+} from "@services/usage";
+import { TranslationDomain, translate } from "@scripts/translations";
 
 const albums = ref<Album[]>([]);
 const currentAlbum = ref<Album | null>(null);
@@ -107,6 +111,7 @@ const showDesc = async () => {
   }
   showingDesc.value = !showingDesc.value;
   if (showingDesc.value && !aiDesc.value) {
+    recordFeatureUsage(FeatureUsageTypes.AlbumAIGeneration);
     try {
       aiDesc.value = (
         await getFromApi<{ albumInfo: string }>(
@@ -135,8 +140,7 @@ const t = (key: string, domain: TranslationDomain = "music") => {
 };
 </script>
 <style lang="scss" scoped>
-@import "bootstrap-sass/assets/stylesheets/bootstrap/_variables.scss";
-@import "../../../Styles/variables.scss";
+@use "@styles/variables.scss";
 .album-title {
   background-color: #111111;
   border-radius: 5px;
@@ -167,7 +171,7 @@ const t = (key: string, domain: TranslationDomain = "music") => {
   margin-bottom: 20px;
 }
 
-@media screen and (max-width: $screen-xs-max) {
+@media screen and (max-width: variables.$screen-xs-max) {
   .player-container {
     display: block;
     margin-top: 20px;
