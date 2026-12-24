@@ -86,7 +86,7 @@ table td {
 body {
   background: #000;
   height: 100%;
-  font-family: "Roboto", sans-serif;
+  font-family: "Roboto Variable", sans-serif;
   color: #dddddd;
   font-size: 15px;
 }
@@ -370,6 +370,7 @@ p.infobox {
       img {
         max-height: 90px;
         width: auto;
+        height: auto;
       }
     }
 

@@ -3,8 +3,10 @@
 <header>
     <div class="container">
         <a class="logo" href="/">
-            <img class="hidden-xs" src="@settings.CDN/images/logo.png" alt="Alte Kamereren & Kamrérbaletten" />
-            <img class="visible-xs" src="@settings.CDN/images/mobillogo.png" alt="Alte Kamereren & Kamrérbaletten" />
+            <picture>
+                <source media="(max-width: 767px)" srcset="@settings.CDN/images/mobillogo.webp" width="260" height="53" />
+                <img src="@settings.CDN/images/logo.webp" width="500" height="102" alt="Alte Kamereren & Kamrérbaletten" />
+            </picture>
         </a>
            <div class="account hidden-xs">
             <span class="notice-box hidden-sm@(Model.LoggedIn ? "" : " logged-out")">
