@@ -74,7 +74,11 @@ export const ResizableImage = ImageResize.extend({
       containerAttrs.style = containerStyle;
     }
 
-    return ["div", wrapperAttrs, ["div", containerAttrs, innerContent]] as DOMOutputSpec;
+    return [
+      "div",
+      wrapperAttrs,
+      ["div", containerAttrs, innerContent],
+    ] as DOMOutputSpec;
   },
 
   addAttributes() {

@@ -116,15 +116,13 @@ const getInfo = (signup: UpcomingSignup) => {
     info += ", " + t("has-car").toLowerCase();
     if (signup.seats > 0) {
       info += ", " + t("available-seats").toLowerCase() + ": " + signup.seats;
-    } 
+    }
   }
   return info;
 };
 
 const instrumentLabel = (instrumentName: string | null) => {
-  return instrumentName
-    ? t(instrumentName, "instruments")
-    : t("no-instrument");
+  return instrumentName ? t(instrumentName, "instruments") : t("no-instrument");
 };
 
 const cleanName = (name: string) => {

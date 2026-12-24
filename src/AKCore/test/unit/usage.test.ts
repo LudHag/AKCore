@@ -1,8 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import {
-  FeatureUsageTypes,
-  recordFeatureUsage,
-} from "@services/usage";
+import { FeatureUsageTypes, recordFeatureUsage } from "@services/usage";
 import {
   fetchRequestUrl,
   jsonResponse,

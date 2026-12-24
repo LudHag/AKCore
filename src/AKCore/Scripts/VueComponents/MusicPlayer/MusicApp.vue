@@ -48,10 +48,7 @@ import Spinner from "../Spinner.vue";
 import { Album, Track } from "./models";
 import { ref, onMounted } from "vue";
 import { getFromApi } from "@services/apiservice";
-import {
-  FeatureUsageTypes,
-  recordFeatureUsage,
-} from "@services/usage";
+import { FeatureUsageTypes, recordFeatureUsage } from "@services/usage";
 import { TranslationDomain, translate } from "@scripts/translations";
 
 const albums = ref<Album[]>([]);
