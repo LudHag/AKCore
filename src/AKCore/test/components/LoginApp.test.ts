@@ -61,15 +61,17 @@ async function openModalAndFillCredentials(
 }
 
 test("happy case: submitting valid credentials posts the form to /Account/Login", async () => {
-  const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
-    const url = fetchRequestUrl(input);
-    expect(url).toBe("/Account/Login");
-    expect(init?.method?.toLowerCase()).toBe("post");
-    const body = init?.body as FormData;
-    expect(body.get("Username")).toBe("alice");
-    expect(body.get("Password")).toBe("secret");
-    return jsonResponse({ success: true, message: "ok" });
-  });
+  const fetchSpy = vi
+    .spyOn(globalThis, "fetch")
+    .mockImplementation((input, init) => {
+      const url = fetchRequestUrl(input);
+      expect(url).toBe("/Account/Login");
+      expect(init?.method?.toLowerCase()).toBe("post");
+      const body = init?.body as FormData;
+      expect(body.get("Username")).toBe("alice");
+      expect(body.get("Password")).toBe("secret");
+      return jsonResponse({ success: true, message: "ok" });
+    });
 
   const screen = await render(LoginApp);
 
@@ -106,7 +108,9 @@ test("closing login via header close button hides the modal", async () => {
   const screen = await render(LoginApp);
 
   loginTrigger.click();
-  await expect.poll(() => screen.container.querySelector("#loginForm")).not.toBeNull();
+  await expect
+    .poll(() => screen.container.querySelector("#loginForm"))
+    .not.toBeNull();
 
   const headerClose = screen.container.querySelector<HTMLButtonElement>(
     ".modal-header button.close",
@@ -114,5 +118,7 @@ test("closing login via header close button hides the modal", async () => {
   expect(headerClose).not.toBeNull();
   headerClose!.click();
 
-  await expect.poll(() => screen.container.querySelector("#loginForm")).toBeNull();
+  await expect
+    .poll(() => screen.container.querySelector("#loginForm"))
+    .toBeNull();
 });

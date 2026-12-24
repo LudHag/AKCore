@@ -336,8 +336,7 @@ const setLink = () => {
 
   if (props.editor.isActive("imageResize")) {
     const previousUrl = props.editor.getAttributes("imageResize").href as
-      | string
-      | undefined;
+      string | undefined;
     linkTarget.value = "image";
     linkUrl.value = previousUrl || "https://";
     linkInitialText.value = "";
@@ -348,8 +347,7 @@ const setLink = () => {
   }
 
   const previousUrl = props.editor.getAttributes("link").href as
-    | string
-    | undefined;
+    string | undefined;
   const { $from, from, to } = props.editor.state.selection;
   const hasSelection = from !== to;
   const editingExisting = !hasSelection && props.editor.isActive("link");

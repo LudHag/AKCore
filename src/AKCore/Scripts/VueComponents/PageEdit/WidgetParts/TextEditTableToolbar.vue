@@ -105,13 +105,7 @@
 
 <script setup lang="ts">
 import type { Editor } from "@tiptap/core";
-import {
-  computed,
-  onMounted,
-  onUnmounted,
-  ref,
-  watch,
-} from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 
 const TABLE_GRID_SIZE = 8;
 
