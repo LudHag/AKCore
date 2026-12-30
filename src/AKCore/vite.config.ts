@@ -1,89 +1,88 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import { resolve } from "path";
 import vue from "@vitejs/plugin-vue";
-import { writeFile } from "fs";
-import { Plugin } from "vite";
-import { OutputBundle, PreRenderedAsset } from "rollup";
+import { playwright } from "@vitest/browser-playwright";
+import { visualizer } from "rollup-plugin-visualizer";
+import { entrypoints, manifestTransform } from "./vite.utils";
 
-function generateAssetList(): Plugin {
-  return {
-    name: "generate-asset-list",
-    generateBundle(_options, bundle: OutputBundle) {
-      const assets: string[] = [];
-
-      for (const fileName in bundle) {
-        const assetInfo = bundle[fileName];
-        if (assetInfo.type === "asset" || assetInfo.type === "chunk") {
-          assets.push(fileName.split("/")[1]);
-        }
-      }
-
-      const assetContainer = {
-        mainjs: assets.find(
-          (asset) => asset.includes("main") && asset.includes("js"),
-        ),
-        adminjs: assets.find(
-          (asset) => asset.includes("admin") && asset.includes("js"),
-        ),
-        vendorjs: assets.find(
-          (asset) => asset.includes("vendor") && asset.includes("js"),
-        ),
-        maincss: assets.find(
-          (asset) => asset.includes("main") && asset.includes("css"),
-        ),
-        admincss: assets.find(
-          (asset) => asset.includes("admin") && asset.includes("css"),
-        ),
-        vendorcss: assets.find(
-          (asset) => asset.includes("vendor") && asset.includes("css"),
-        ),
-      };
-
-      writeFile(
-        "./assets.json",
-        JSON.stringify(assetContainer, null, 2),
-        (err) => {
-          if (err) throw err;
-          console.log("Assets manifest has been created");
-        },
-      );
-    },
-  };
-}
-
-const assetFileNames = (assetInfo: PreRenderedAsset): string => {
-  if (
-    assetInfo.names.some(
-      (name) =>
-        name.endsWith("css") &&
-        (name.includes("admin") || name.includes("main")),
-    )
-  ) {
-    return "dist/[name].[hash].[ext]";
-  } else {
-    return "dist/vendor.[hash].[ext]";
-  }
-};
-
-// https://vitejs.dev/config/
 export default defineConfig({
+  test: {
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "unit-tests",
+          include: ["test/unit/**/*.test.ts"],
+          environment: "node",
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "component-tests",
+          include: ["test/components/**/*.test.ts"],
+          setupFiles: ["vitest-browser-vue"],
+          browser: {
+            headless: true,
+            enabled: true,
+            provider: playwright(),
+            instances: [{ browser: "chromium" }],
+            viewport: { width: 1366, height: 768 },
+          },
+        },
+      },
+    ],
+  },
   server: {
     port: 5173,
-    hmr: { clientPort: 5173 },
+    hmr: process.env.VITEST ? true : { clientPort: 5173 },
   },
-  plugins: [vue(), generateAssetList()],
+  resolve: {
+    alias: {
+      "@styles": resolve(__dirname, "Styles"),
+      "@scripts": resolve(__dirname, "Scripts"),
+      "@components": resolve(__dirname, "Scripts/VueComponents"),
+      "@utils": resolve(__dirname, "Scripts/utils"),
+      "@services": resolve(__dirname, "Scripts/services"),
+      "@test": resolve(__dirname, "test"),
+    },
+  },
+  plugins: [
+    vue(),
+    manifestTransform(),
+    ...(process.env.ANALYZE
+      ? [
+          visualizer({
+            open: true,
+          }),
+        ]
+      : []),
+  ],
+  experimental: {
+    renderBuiltUrl: (filename) => {
+      return filename.replace("wwwroot", "");
+    },
+  },
+  optimizeDeps: {
+    include: ["vue"],
+  },
   build: {
+    manifest: "manifest.json",
+    outDir: ".",
     emptyOutDir: false,
-    outDir: "wwwroot",
-    rollupOptions: {
-      input: {
-        main: resolve(__dirname, "Scripts/main.ts"),
-        admin: resolve(__dirname, "Scripts/admin.ts"),
-      },
+
+    rolldownOptions: {
+      input: entrypoints.reduce(
+        (acc, entrypoint) => {
+          acc[entrypoint] = resolve(__dirname, `Scripts/${entrypoint}.ts`);
+          return acc;
+        },
+        {} as Record<string, string>,
+      ),
       output: {
-        entryFileNames: `dist/[name].[hash].js`,
-        chunkFileNames: `dist/vendor.[hash].js`,
-        assetFileNames: assetFileNames,
+        assetFileNames: "wwwroot/dist/[name]-[hash].[ext]",
+        chunkFileNames: "wwwroot/dist/[name]-[hash].js",
+        entryFileNames: "wwwroot/dist/[name]-[hash].js",
       },
     },
   },

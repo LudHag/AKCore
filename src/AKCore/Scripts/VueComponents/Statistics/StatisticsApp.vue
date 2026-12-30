@@ -20,6 +20,14 @@
           >
             Senaste Året
           </a>
+          <a
+            href="#"
+            class="range-toggle"
+            @click.prevent="gigsRange = 'AllTime'"
+            :class="{ active: gigsRange === 'AllTime' }"
+          >
+            Alla spelningar
+          </a>
         </div>
       </div>
     </div>
@@ -80,14 +88,16 @@
       <PageViewGraph :data-points="dataPoints" :loading="loadingRequests" />
       <DeviceGraph :data-points="dataPoints" />
     </div>
+    <UsageSection />
   </div>
 </template>
 <script setup lang="ts">
 import { onMounted, ref, watch } from "vue";
-import { getFromApi } from "../../services/apiservice";
+import { getFromApi } from "@services/apiservice";
 import PageViewGraph from "./PageViewGraph.vue";
 import DeviceGraph from "./DeviceGraph.vue";
 import GigsGraph from "./GigsGraph.vue";
+import UsageSection from "./UsageSection.vue";
 
 import {
   RequestsRange,
@@ -172,6 +182,7 @@ onMounted(() => {
     color: #000;
     display: inline-block;
     background-color: #808080;
+    border-right: 1px solid #575656;
 
     &:first-of-type {
       border-radius: 7px 0 0 7px;

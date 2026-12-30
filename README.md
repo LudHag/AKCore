@@ -1,6 +1,6 @@
 # Instruktioner för installation
 
-Utvecklat med VS 2022 (Visual studio code fungerar bra också).
+Utvecklat med VS 2026 (Visual studio code fungerar bra också).
 
 Utveckling av frontend görs bäst med Visual studio code samt pluginet Vue - Official som är bäst för att hantera senaste versionen av Vue.
 
@@ -22,11 +22,6 @@ Migrationer hanteras med Add-Migration och Update-Database i package manager con
 Identity:
 https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity
 
-# Bootstrap
-
-Sidan använder Bootstrap 3. Läs mer om dess standardanvändning [här](http://getbootstrap.com/css/) och dess komponenter [här](http://getbootstrap.com/components/).
-I nuläget har alla javascriptfiler från bootstrap plockats bort. Vi använder dock en hel del bootstrapstyling fortsatt, framför allt för layout.
-
 # Vite, SCSS och TS:
 
 JS, TS och scss-filer byggs med vite. Vill du lägga till en typescriptfil lägg till i main.ts under /Scripts. Vill du lägga till en scssfil lägg till i /Styles/akstyle.scss. I utvecklingsmiljön så byggs statiska filer om automatiskt.
@@ -42,3 +37,21 @@ För att få frontendresurser att bygga krävs NPM (Node package manager). Det i
 ## Vue.js
 
 [Vue 3](https://vuejs.org/) används för vissa dynamiska komponenter som inloggning, men ännu mer på inloggade sidor för att hantera dynamiska element och liknar mycket react i funktionalitet. Vi använder Vues composition api samt typescript.
+
+# API v1:
+
+JSON-API under `/api/v1`. Auth-endpoints är öppna; övriga kräver Bearer-token från login (`Authorization: Bearer ...`). Samma användare, evenemang och anmälningar som i övriga AKCore.
+
+**Auth**
+- `POST /api/v1/auth/login` – inloggning, returnerar access- och refresh-token
+- `POST /api/v1/auth/refresh` – förnya tokens
+- `POST /api/v1/auth/logout` – ogiltigförklara refresh-token
+
+**Övrigt**
+- `GET /api/v1/me` – inloggad användare
+- `GET /api/v1/calendar` – kommande evenemang
+- `GET /api/v1/events/{id}` – evenemangsdetaljer och anmälningslista
+- `PUT /api/v1/events/{id}/registration` – skapa eller uppdatera anmälan
+
+API:t finns främst för att stödja mobilappen AlteKamerer: https://github.com/AKCore-Services/AlteKamerer
+

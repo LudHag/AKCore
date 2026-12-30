@@ -199,8 +199,7 @@
                   @submit.prevent="addPost"
                 >
                   <VueSelect
-                    is-multi
-                    :searchable="false"
+                    multiple
                     placeholder="Välj post(er)"
                     v-model="selectedPosts"
                     :options="postOptions"
@@ -228,12 +227,11 @@
 </template>
 <script setup lang="ts">
 import { MEDALS, POSTS, ROLES } from "../../constants";
-import VueSelect, { Option } from "vue3-select-component";
 import {
-  defaultFormSend,
-  postByObject,
-  postToApi,
-} from "../../services/apiservice";
+  Select as VueSelect,
+  type SelectOptionData,
+} from "vue3-select-component";
+import { defaultFormSend, postByObject, postToApi } from "@services/apiservice";
 import { UpdateInfo, User } from "./models";
 import { computed, ref, watch } from "vue";
 
@@ -261,7 +259,7 @@ date.setFullYear(date.getFullYear() - 1);
 userInactive.value = Date.parse(props.user.lastSignedIn) - date.valueOf() < 0;
 
 const postOptions = POSTS.filter(Boolean).map((post) => {
-  return { value: post, label: post } as Option<string>;
+  return { value: post, label: post } as SelectOptionData<string>;
 });
 
 watch(
@@ -402,14 +400,14 @@ const roles = computed(() => {
 });
 </script>
 <style lang="scss" scoped>
-@import "../../../Styles/variables.scss";
+@use "@styles/variables.scss";
 
 .table > tbody + tbody {
   border-top: 0;
 }
 
 .remove-role {
-  color: $akwhite;
+  color: variables.$akwhite;
   font-size: 12px;
 }
 .listed-items {
@@ -437,7 +435,7 @@ const roles = computed(() => {
     bottom: 35px;
     left: 0;
     width: 255px;
-    background: $akwhite;
+    background: variables.$akwhite;
     color: #555555;
     padding: 5px;
     border-radius: 5px;
@@ -448,12 +446,12 @@ const roles = computed(() => {
     position: absolute;
     left: 5px;
     bottom: 15px;
-    border: 10px solid $akwhite;
-    border-color: $akwhite transparent transparent transparent;
+    border: 10px solid variables.$akwhite;
+    border-color: variables.$akwhite transparent transparent transparent;
   }
 }
-.edit-group :deep(.vue-select) {
-  color: black;
+.edit-group :deep([data-assembled-select]) {
+  --vs-text-color: black;
   margin-bottom: 10px;
 }
 </style>

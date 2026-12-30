@@ -9,15 +9,14 @@
       class="dayEvent"
       :class="{ green: e.signupState }"
     >
-      {{ e.halanTime }} {{ e.signupState }} {{ eventName(e) }}
+      {{ e.halanTime }} {{ eventName(e) }} {{ signUpState(e) }}
     </a>
   </td>
 </template>
 <script setup lang="ts">
 import { computed } from "vue";
 import { UpcomingEvent } from "./models";
-import { eventIsRep } from "./functions";
-import { TranslationDomain, translate } from "../../translations";
+import { eventName, translateSignupWhere } from "./functions";
 
 const today = new Date();
 const emit = defineEmits<{
@@ -30,6 +29,13 @@ const props = defineProps<{
   month: number;
   year: number;
 }>();
+
+const signUpState = (e: UpcomingEvent) => {
+  if (!e.signupState) {
+    return "";
+  }
+  return `(${translateSignupWhere(e.signupState)})`;
+};
 
 const outside = computed(() => {
   if (
@@ -58,21 +64,11 @@ const events = computed(() => {
 const openEvent = (e: UpcomingEvent) => {
   emit("open", e);
 };
-
-const t = (key: string, domain: TranslationDomain = "upcoming") => {
-  return translate(domain, key);
-};
-
-const eventName = (e: UpcomingEvent) => {
-  if (eventIsRep(e)) {
-    return t(e.type);
-  }
-  return e.name;
-};
 </script>
 <style lang="scss" scoped>
 .day {
   height: 90px;
+  vertical-align: top;
 
   &.outside {
     color: #5f5f5f;

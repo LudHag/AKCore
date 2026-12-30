@@ -1,13 +1,10 @@
-﻿@import "variables.scss";
-@import "bootstrap.scss";
-@import "modals.scss";
-@import "edit.scss";
-@import "general.scss";
-@import "menu.scss";
-@import "joinus.scss";
-@import "recruits.scss";
-@import "log.scss";
-@import "widget-styling.scss";
+﻿@forward "utils/index.scss";
+@forward "components/log.scss";
+@forward "components/menu.scss";
+@forward "components/joinus.scss";
+@forward "components/recruits.scss";
+@forward "general.scss";
+@forward "widget-styling.scss";
 
 #firework {
   position: absolute;

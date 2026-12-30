@@ -32,7 +32,7 @@
             </div>
             <div class="form-group">
                 <label asp-for="JoinUsModel.Instrument"></label>
-                <select class="form-control" name="Instrument" required>
+                <select class="form-control" name="Instrument" aria-label="@t.Get(TranslationDomains.Common, "SelectInstrument")" required>
                     <option value="">@t.Get(TranslationDomains.Common, "SelectInstrument")</option>
                     @foreach (var instr in AkInstruments.Instrument)
                     {
@@ -163,8 +163,19 @@
 
     }
 
-</script>
+    function loadMapScript() {
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://maps.googleapis.com/maps/api/js?key=AIzaSyBWuK0EVbjZ3uP2m2p1HoFWU0Of8KtDYuw&callback=initMap";
+        document.head.appendChild(script);
+    }
 
-<script async defer
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBWuK0EVbjZ3uP2m2p1HoFWU0Of8KtDYuw&callback=initMap">
+    // The map is hidden on small screens (joinus.scss), so only load it when it becomes visible.
+    var mapIsVisible = window.matchMedia("(min-width: 768px)");
+    if (mapIsVisible.matches) {
+        loadMapScript();
+    } else {
+        mapIsVisible.addEventListener("change", loadMapScript, { once: true });
+    }
+
 </script>

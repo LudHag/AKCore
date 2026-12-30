@@ -1,13 +1,43 @@
+import { translate } from "@scripts/translations";
 import { RepFilterType } from "../models";
-import { UpcomingEvent, UpcomingMonths, UpcomingYears } from "./models";
+import {
+  UpcomingEvent,
+  UpcomingMonths,
+  UpcomingYears,
+  UpcomingWhere,
+} from "./models";
 
-export const eventIsRep = (event: UpcomingEvent) =>
-  event.type === "Rep" ||
-  event.type === "Kårhusrep" ||
-  event.type === "Athenrep" ||
-  event.type === "Fikarep" ||
-  event.type == "Balettrep" ||
-  event.type == "Samlingsrep";
+export const translateSignupWhere = (where: UpcomingWhere): string => {
+  if (!where) {
+    return "";
+  }
+  switch (where) {
+    case "Hålan":
+      return translate("signup", "halan");
+    case "Direkt":
+      return translate("signup", "direct");
+    case "Kan inte komma":
+      return translate("signup", "cant-come");
+    default:
+      return where;
+  }
+};
+
+export const isRepType = (type: string) =>
+  type === "Rep" ||
+  type === "Kårhusrep" ||
+  type === "Athenrep" ||
+  type === "Fikarep" ||
+  type === "Balettrep" ||
+  type === "Samlingsrep";
+
+export const eventIsRep = (event: UpcomingEvent) => isRepType(event.type);
+
+export const eventTypeLabel = (type: string) =>
+  isRepType(type) ? translate("upcoming", type) : type;
+
+export const eventName = (event: UpcomingEvent) =>
+  eventIsRep(event) ? eventTypeLabel(event.type) : event.name;
 
 export const filterYears = (
   years: UpcomingYears,

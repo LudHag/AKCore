@@ -4,6 +4,7 @@ namespace AKCore.Models;
 
 public record StatisticsRequestModel(DateTime Created, int Amount, int Mobile, int Desktop, string Path);
 
+public record StatisticsUsageModel(DateTime Created, int Amount, string Type);
 
 public enum StatisticsRequestRange
 {
@@ -15,5 +16,6 @@ public enum StatisticsRequestRange
 public enum StatisticsGigsRange
 {
     Month,
-    Year
+    Year,
+    AllTime
 }
