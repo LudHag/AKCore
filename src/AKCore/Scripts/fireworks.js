@@ -6,7 +6,7 @@ const init = () => {
   }
 
   const today = new Date();
-  const newYear = new Date(2026, 0, 1);
+  const newYear = new Date(2027, 0, 1);
   const msLeft = newYear - today;
   let hrLeft = msLeft / (1000 * 60 * 60);
 
