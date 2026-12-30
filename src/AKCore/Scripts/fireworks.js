@@ -1,3 +1,5 @@
+import { getFireworkCount } from "@utils/fireworkSchedule";
+
 const init = () => {
   const holder = document.querySelector("#firework");
 
@@ -5,21 +7,7 @@ const init = () => {
     return;
   }
 
-  const today = new Date();
-  const newYear = new Date(2027, 0, 1);
-  const msLeft = newYear - today;
-  let hrLeft = msLeft / (1000 * 60 * 60);
-
-  if (hrLeft < -24) {
-    return;
-  }
-
-  if (hrLeft < 0) {
-    hrLeft = 0;
-  }
-  const intensity = Math.pow(40 - hrLeft, 1.89);
-
-  if (isNaN(intensity)) {
+  if (getFireworkCount(new Date()) === 0) {
     return;
   }
 
@@ -38,7 +26,6 @@ const init = () => {
       xFriction: 0.995,
       baseShardVel: 1,
       addedShardVel: 0.2,
-      fireworks: intensity,
       baseShardsParFirework: 10,
       addedShardsParFirework: 10,
       shardFireworkVelMultiplier: 0.3,
@@ -284,14 +271,28 @@ void main(){
     if (this.y > h) this.dead = true;
   };
 
+  const listeners = new AbortController();
+
+  function stop() {
+    listeners.abort();
+    holder.remove();
+  }
+
   function anim() {
+    const fireworkCount = getFireworkCount(new Date());
+
+    if (fireworkCount === 0) {
+      stop();
+      return;
+    }
+
     window.requestAnimationFrame(anim);
 
     webgl.clear();
 
     ++tick;
 
-    if (fireworks.length < opts.fireworks) fireworks.push(new Firework());
+    if (fireworks.length < fireworkCount) fireworks.push(new Firework());
 
     fireworks.map(function (firework) {
       firework.step();
@@ -301,20 +302,28 @@ void main(){
   }
   anim();
 
-  window.addEventListener("resize", function () {
-    w = holder.width = window.innerWidth;
-    h = holder.height = window.innerHeight;
+  window.addEventListener(
+    "resize",
+    function () {
+      w = holder.width = window.innerWidth;
+      h = holder.height = window.innerHeight;
 
-    gl.viewport(0, 0, w, h);
-    gl.uniform2f(webgl.resUniformLoc, w, h);
-  });
-  window.addEventListener("click", function (e) {
-    const firework = new Firework();
-    firework.x = e.clientX;
-    firework.y = e.clientY;
-    firework.vx = 0;
-    firework.vy = 0;
-    fireworks.push(firework);
-  });
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(webgl.resUniformLoc, w, h);
+    },
+    { signal: listeners.signal },
+  );
+  window.addEventListener(
+    "click",
+    function (e) {
+      const firework = new Firework();
+      firework.x = e.clientX;
+      firework.y = e.clientY;
+      firework.vx = 0;
+      firework.vy = 0;
+      fireworks.push(firework);
+    },
+    { signal: listeners.signal },
+  );
 };
 init();
